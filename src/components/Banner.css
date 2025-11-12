@@ -1,0 +1,10 @@
+/* Shared styles for both links */
+.forgot-link.MuiLink-root  {
+  font-family: "Inter", "Roboto", "Helvetica", "Arial", sans-serif;
+  font-size: 13px;
+}
+
+.forgot-link.MuiLink-root:hover {
+  text-decoration: underline;
+}
+
