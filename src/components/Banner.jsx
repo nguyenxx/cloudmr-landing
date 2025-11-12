@@ -1,4 +1,3 @@
-// src/components/Banner.jsx
 import React from "react";
 import {
   Box,
@@ -8,13 +7,15 @@ import {
   Link,
   Typography,
 } from "@mui/material";
-import cloudmrLogo from "../assets/cloudmr-white.png";
+import defaultLogo from "../assets/cloudmr-white.png";
 
-export default function Banner({ backgroundImage = "/brain-hero.jpg" }) {
+export default function Banner({
+  backgroundImage = "/brain-hero.jpg",
+  logo = defaultLogo,
+}) {
   const [anchorEl, setAnchorEl] = React.useState(null);
 
   const handleOpenLogin = (event) => {
-    // Prevent parent layers/overlays from swallowing the click
     event.stopPropagation();
     setAnchorEl(event.currentTarget);
   };
@@ -39,8 +40,6 @@ export default function Banner({ backgroundImage = "/brain-hero.jpg" }) {
           backgroundImage: `url('${backgroundImage}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          transform: "scale(1.0)",
-          transition: "transform 0.5s ease",
           position: "absolute",
           inset: 0,
         }}
@@ -67,10 +66,10 @@ export default function Banner({ backgroundImage = "/brain-hero.jpg" }) {
           height: "100%",
         }}
       >
-        <img src={cloudmrLogo} alt="CloudMR" style={{ width: "240px" }} />
+        <img src={logo} alt="App Logo" style={{ width: "240px" }} />
       </Box>
 
-      {/* Login button with dropdown */}
+      {/* Log In button */}
       <Button
         disableRipple
         disableFocusRipple
@@ -84,7 +83,7 @@ export default function Banner({ backgroundImage = "/brain-hero.jpg" }) {
           color: "white",
           borderColor: "white",
           zIndex: 3,
-          textTransform: "none",
+          textTransform: "uppercase",
           fontWeight: 500,
           "&:hover": {
             backgroundColor: "#580F8B",
@@ -110,7 +109,6 @@ export default function Banner({ backgroundImage = "/brain-hero.jpg" }) {
           vertical: "top",
           horizontal: "right",
         }}
-        // Render to body so it won't be clipped by the banner's overflow
         container={document.body}
         PaperProps={{
           sx: {
@@ -118,7 +116,6 @@ export default function Banner({ backgroundImage = "/brain-hero.jpg" }) {
             p: 2.5,
             width: 280,
             borderRadius: 2,
-            // Ensure it sits above hero overlay/absolute layers
             zIndex: (theme) => theme.zIndex.modal + 1,
           },
         }}
@@ -145,17 +142,38 @@ export default function Banner({ backgroundImage = "/brain-hero.jpg" }) {
           sx={{ mb: 2 }}
         />
 
+        {/* Log In button (filled) */}
         <Button
           variant="contained"
           fullWidth
           sx={{
             bgcolor: "#580F8B",
-            textTransform: "none",
-            mb: 1.5,
+            textTransform: "uppercase",
+            mb: 0.5,
             "&:hover": { bgcolor: "#390063" },
           }}
         >
-          Log in
+          LOG IN
+        </Button>
+
+        {/* Sign Up button (outlined version) */}
+        <Button
+          variant="outlined"
+          fullWidth
+          sx={{
+            borderColor: "#580F8B",
+            color: "#580F8B",
+            textTransform: "uppercase",
+            mb: 2,
+            "&:hover": {
+              backgroundColor: "#580F8B",
+              color: "white",
+              borderColor: "#580F8B",
+            },
+          }}
+          onClick={() => window.open("/signup", "_blank")}
+        >
+          SIGN UP
         </Button>
 
         <Box
@@ -168,7 +186,11 @@ export default function Banner({ backgroundImage = "/brain-hero.jpg" }) {
           <Link
             href="#"
             underline="hover"
-            sx={{ fontSize: 13, fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif' }}
+            sx={{
+              fontSize: 13,
+              fontFamily:
+                '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
+            }}
             target="_blank"
           >
             Forgot password?
@@ -176,7 +198,12 @@ export default function Banner({ backgroundImage = "/brain-hero.jpg" }) {
           <Link
             href="#"
             underline="hover"
-            sx={{ fontSize: 13, color: "#580F8B", fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif' }}
+            sx={{
+              fontSize: 13,
+              color: "#580F8B",
+              fontFamily:
+                '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
+            }}
           >
             Forgot username?
           </Link>

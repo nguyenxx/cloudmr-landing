@@ -10,6 +10,7 @@ import Publications from "./components/Publications";
 import Sponsors from "./components/Sponsors";
 import Footer from "./components/Footer";
 import MrOptimum from "./components/MrOptimum";
+import UserProfile from "./components/UserProfile";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 
 const theme = createTheme({
@@ -82,6 +83,7 @@ function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/apps/mroptimum" element={<MrOptimum />} />
+              <Route path="/userprofile" element={<UserProfile />} />
             </Routes>
           </BrowserRouter>
         </Box>

@@ -32,22 +32,34 @@ const apps = [
     {
         name: "MARIE",
         text: "Rapid radiofrequency coil simulations",
+        logo: "/logos/marie.jpg",
+        logoHeight: 40,
+        logoMarginTop: 25,
+        logoMarginBottom: 30,
     },
     {
         name: "TESS",
         text: "Temperature estimation for MRI safety assessment",
         logo: "/logos/tess.png",
-        logoHeight: 50,
+        logoHeight: 40,
         logoMarginTop: 25,
         logoMarginBottom: 30,
     },
     {
         name: "POIROT",
         text: "Coil performance evaluation based on ultimate limits",
+        logo: "/logos/poirot.png",
+        logoHeight: 45,
+        logoMarginTop: 25,
+        logoMarginBottom: 30,
     },
     {
         name: "DGF",
         text: "Analytic electromagnetic simulations for anatomy-mimicking coil design",
+        logo: "/logos/DGF-coils.png",
+        logoHeight: 85,
+        logoMarginTop: 25,
+        logoMarginBottom: 30,
     },
 ];
 
